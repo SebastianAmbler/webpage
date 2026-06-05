@@ -8,7 +8,7 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = $_SESSION["user_id"];
 
-$sql = "SELECT id, name, email, created_at FROM tbl_user WHERE id = ?";
+$sql = "SELECT * FROM tbl_user WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 
 mysqli_stmt_bind_param($stmt, "i", $user_id);

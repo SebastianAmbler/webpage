@@ -23,6 +23,7 @@
                 $message = "กรุณากรอกข้อมูลให้ครบ";
             } else {
                 $hashPassword = password_hash($password, PASSWORD_DEFAULT);
+                // $hashPassword = $password;
 
                 $sql = "INSERT INTO tbl_user (name, email, password) VALUES (?, ?, ?)";
                 $stmt = mysqli_prepare($conn, $sql);

@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST["email"]);
     $password = $_POST["password"];
 
-    $sql = "SELECT id, name, email, password FROM tbl_user WHERE email = ?";
+    $sql = "SELECT * FROM tbl_user WHERE email = ?";
     $stmt = mysqli_prepare($conn, $sql);
 
     mysqli_stmt_bind_param($stmt, "s", $email);
@@ -34,13 +34,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
+<link rel="stylesheet" href="style.css">
+<div class="form-container">
 <h2>เข้าสู่ระบบ</h2>
 
 <form method="POST">
     <input type="email" name="email" placeholder="อีเมล"
-           value="<?= $_COOKIE['user_email'] ?? '' ?>"><br>
+           value="<?= $_COOKIE['user_email'] ?? '' ?>" class="input-field"><br> <br/>
 
-    <input type="password" name="password" placeholder="รหัสผ่าน"><br>
+    <input type="password" name="password" placeholder="รหัสผ่าน" class="input-field"><br>
 
     <label>
         <input type="checkbox" name="remember">
@@ -52,3 +54,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <p><?= $message ?></p>
 <a href="register.php">สมัครสมาชิก</a>
+
+</div>
