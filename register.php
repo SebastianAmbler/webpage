@@ -16,13 +16,13 @@
         <h1>สมัครสมาชิก</h1>
         <form action="register_process.php" method="post">
             <label for="fullname" class="label">ชื่อผู้ใช้:</label>
-            <input type="text" id="fullname" name="fullname" required class="input-field"><br><br>
+            <input type="text" id="fullname" name="fullname" required class="input-field">
 
             <label for="email" class="label">อีเมล:</label>
-            <input type="email" id="email" name="email" required class="input-field"><br><br>
+            <input type="email" id="email" name="email" required class="input-field">
 
             <label for="password" class="label">รหัสผ่าน:</label>
-            <input type="password" id="password" name="password" required class="input-field"><br><br>
+            <input type="password" id="password" name="password" required class="input-field">
 
             <input type="submit" value="สมัครสมาชิก" class="btn">
         </form>

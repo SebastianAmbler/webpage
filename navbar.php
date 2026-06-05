@@ -1,3 +1,4 @@
+
 <div class="navbar">
     <a href="index.php">หน้าแรก</a>
     <a href="register.php">สมัครสมาชิก</a>
