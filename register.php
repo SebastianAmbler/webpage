@@ -10,6 +10,37 @@
 
 <body>
     <?php
+        require "config.php";
+
+        $message = "";
+
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+            $name = trim($_POST["name"]);
+            $email = trim($_POST["email"]);
+            $password = $_POST["password"];
+
+            if ($name == "" || $email == "" || $password == "") {
+                $message = "กรุณากรอกข้อมูลให้ครบ";
+            } else {
+                $hashPassword = password_hash($password, PASSWORD_DEFAULT);
+
+                $sql = "INSERT INTO tbl_user (name, email, password) VALUES (?, ?, ?)";
+                $stmt = mysqli_prepare($conn, $sql);
+
+                mysqli_stmt_bind_param($stmt, "sss", $name, $email, $hashPassword);
+
+                if (mysqli_stmt_execute($stmt)) {
+                    $message = "สมัครสมาชิกสำเร็จ";
+                } else {
+                    $message = "อีเมลนี้ถูกใช้งานแล้ว";
+                }
+
+                mysqli_stmt_close($stmt);
+            }
+        }
+    ?>
+
+    <?php
     include 'navbar.php';  
     ?>
     <div class="form-container">
