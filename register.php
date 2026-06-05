@@ -45,9 +45,9 @@
     ?>
     <div class="form-container">
         <h1>สมัครสมาชิก</h1>
-        <form action="register_process.php" method="post">
-            <label for="fullname" class="label">ชื่อผู้ใช้:</label>
-            <input type="text" id="fullname" name="fullname" required class="input-field">
+        <form action="register.php" method="post">
+            <label for="name" class="label">ชื่อผู้ใช้:</label>
+            <input type="text" id="name" name="name" required class="input-field">
 
             <label for="email" class="label">อีเมล:</label>
             <input type="email" id="email" name="email" required class="input-field">
@@ -57,9 +57,10 @@
 
             <input type="submit" value="สมัครสมาชิก" class="btn">
         </form>
+
+        <p><?= $message ?></p>
+        <a href="login.php">เข้าสู่ระบบ</a>
     </div>
-
-
 
 </body>
 
