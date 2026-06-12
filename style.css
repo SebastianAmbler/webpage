@@ -43,7 +43,7 @@ h1{
 }
 
 .navbar{
-    background-color: #333;
+    background-color: #006600;
     overflow: hidden;
 }
 
@@ -60,3 +60,5 @@ h1{
 .navbar a:hover{
     background:#555;
 }
+
+

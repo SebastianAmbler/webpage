@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 require "config.php";
 
 $message = "";
@@ -7,18 +9,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST["email"]);
     $password = $_POST["password"];
 
-    $sql = "SELECT * FROM tbl_user WHERE email = ?";
-    $stmt = mysqli_prepare($conn, $sql);
-
+    $query = "SELECT id, name, email, password FROM tbl_user WHERE email = ?";
+    $stmt = mysqli_prepare($conn, $query);
     mysqli_stmt_bind_param($stmt, "s", $email);
     mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
-    $user = mysqli_fetch_assoc($result);
+    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
     if ($user && password_verify($password, $user["password"])) {
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["name"] = $user["name"];
+        $_SESSION["email"] = $user["email"];
 
         if (isset($_POST["remember"])) {
             setcookie("user_email", $email, time() + (86400 * 7), "/");
@@ -29,16 +29,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         $message = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
     }
-
-    mysqli_stmt_close($stmt);
 }
 ?>
 
 <link rel="stylesheet" href="style.css">
+<?php
+include 'navbar.php';
+?>
+
 <div class="form-container">
 <h2>เข้าสู่ระบบ</h2>
 
-<form method="POST">
+<form action="login.php" method="POST">
     <input type="email" name="email" placeholder="อีเมล"
            value="<?= $_COOKIE['user_email'] ?? '' ?>" class="input-field"><br> <br/>
 
@@ -49,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         จำอีเมลไว้
     </label><br>
 
-    <button type="submit">Login</button>
+    <button type="submit" class="btn">Login</button>
 </form>
 
 <p><?= $message ?></p>

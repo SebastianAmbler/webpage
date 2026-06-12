@@ -1,3 +1,7 @@
+<?php
+  session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,24 +23,19 @@
             $email = trim($_POST["email"]);
             $password = $_POST["password"];
 
-            if ($name == "" || $email == "" || $password == "") {
+            if (empty($name) || empty($email) || empty($password)) {
                 $message = "กรุณากรอกข้อมูลให้ครบ";
             } else {
-                $hashPassword = password_hash($password, PASSWORD_DEFAULT);
-                // $hashPassword = $password;
-
-                $sql = "INSERT INTO tbl_user (name, email, password) VALUES (?, ?, ?)";
-                $stmt = mysqli_prepare($conn, $sql);
-
-                mysqli_stmt_bind_param($stmt, "sss", $name, $email, $hashPassword);
+                $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+                $insert_query = "INSERT INTO tbl_user (name, email, password) VALUES (?, ?, ?)";
+                $stmt = mysqli_prepare($conn, $insert_query);
+                mysqli_stmt_bind_param($stmt, "sss", $name, $email, $hashed_password);
 
                 if (mysqli_stmt_execute($stmt)) {
                     $message = "สมัครสมาชิกสำเร็จ";
                 } else {
                     $message = "อีเมลนี้ถูกใช้งานแล้ว";
                 }
-
-                mysqli_stmt_close($stmt);
             }
         }
     ?>

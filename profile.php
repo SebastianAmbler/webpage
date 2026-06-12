@@ -1,4 +1,5 @@
 <?php
+session_start();
 require "config.php";
 
 if (!isset($_SESSION["user_id"])) {
@@ -8,16 +9,17 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = $_SESSION["user_id"];
 
-$sql = "SELECT * FROM tbl_user WHERE id = ?";
-$stmt = mysqli_prepare($conn, $sql);
-
+$query = "SELECT id, name, email FROM tbl_user WHERE id = ?";
+$stmt = mysqli_prepare($conn, $query);
 mysqli_stmt_bind_param($stmt, "i", $user_id);
 mysqli_stmt_execute($stmt);
+$user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+?>
 
-$result = mysqli_stmt_get_result($stmt);
-$user = mysqli_fetch_assoc($result);
+<link rel="stylesheet" href="style.css">
 
-mysqli_stmt_close($stmt);
+<?php
+include 'navbar.php';  
 ?>
 
 <h2>Profile</h2>
@@ -25,6 +27,6 @@ mysqli_stmt_close($stmt);
 <p>รหัสผู้ใช้: <?= $user["id"] ?></p>
 <p>ชื่อ: <?= $user["name"] ?></p>
 <p>อีเมล: <?= $user["email"] ?></p>
-<p>วันที่สมัคร: <?= $user["created_at"] ?></p>
+<!-- <p>วันที่สมัคร: <?= $user["created_at"] ?></p> -->
 
 <a href="logout.php">ออกจากระบบ</a>
