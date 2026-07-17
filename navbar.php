@@ -5,6 +5,7 @@
     <?php if (isset($_SESSION["user_id"])) { ?>
         <a href="upload.php">อัปโหลด</a>
         <a href="files.php">ไฟล์ของฉัน</a>
+        <a href="dashboard.php">แดชบอร์ด IoT</a>
         <a href="profile.php"><?php echo $_SESSION["name"]; ?></a>
         <a href="logout.php">ออกจากระบบ</a>
     <?php } else { ?>
